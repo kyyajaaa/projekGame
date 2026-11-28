@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HALAMAN LOGIN ========== -->
+  <section id="page-login" class="page active">
+    <div class="card">
+      <h1 class="logo">X<span>O</span></h1>
+      <p class="subtitle">Tic Tac Toe — masuk untuk mainkan sekarang</p>
+
+      <form id="login-form" autocomplete="off">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="contoh: Kyyganteng" maxlength="15">
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="contoh: rizkyganteng123" autocomplete="current-password">
+          <button type="button" id="toggle-password" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">Tampilkan</button>
+        </div>
+
+        <label for="mode">Mode Bermain</label>
+        <select id="mode">
+          <option value="cpu">Lawan Komputer</option>
+          <option value="friend">bermain bersama Teman (2 pemain)</option>
+        </select>
+
+        <div id="friend-box" hidden>
+          <label for="friend">Nama Teman mu (O)</label>
+          <input type="text" id="friend" placeholder="contoh: dejaya" maxlength="15">
+        </div>
+
+        <label for="level">Level</label>
+        <select id="level">
+          <option value="easy">easy (waktu 60 detik)</option>
+          <option value="medium">medium (waktu 45 detik)</option>
+          <option value="hard">hard (waktu 25 detik)</option>
+          <option value="nightmare">nightmare (waktu 15 detik)</option>
+        </select>
+
+        <p id="login-error" class="error" role="alert"></p>
+        <button type="submit" class="btn primary"> Mainkan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== HALAMAN GAME ========== -->
+  <section id="page-game" class="page">
+    <div class="card">
+      <div class="info">
+        <div class="info-item">
+          <span class="label">Pemain</span>
+          <span id="show-username" class="value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Level</span>
+          <span id="show-level" class="value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Waktu</span>
+          <span id="timer" class="value timer">00:00</span>
+        </div>
+      </div>
+
+      <p id="status" class="status">Giliranmu (X)</p>
+
+      <div id="board" class="board">
+        <button class="cell" data-i="0"></button>
+        <button class="cell" data-i="1"></button>
+        <button class="cell" data-i="2"></button>
+        <button class="cell" data-i="3"></button>
+        <button class="cell" data-i="4"></button>
+        <button class="cell" data-i="5"></button>
+        <button class="cell" data-i="6"></button>
+        <button class="cell" data-i="7"></button>
+        <button class="cell" data-i="8"></button>
+        <button class="cell" data-i="9"></button>
+        <button class="cell" data-i="10"></button>
+        <button class="cell" data-i="11"></button>
+        <button class="cell" data-i="12"></button>
+        <button class="cell" data-i="13"></button>
+        <button class="cell" data-i="14"></button>
+        <button class="cell" data-i="15"></button>
+        <button class="cell" data-i="16"></button>
+        <button class="cell" data-i="17"></button>
+        <button class="cell" data-i="18"></button>
+        <button class="cell" data-i="19"></button>
+        <button class="cell" data-i="20"></button>
+        <button class="cell" data-i="21"></button>
+        <button class="cell" data-i="22"></button>
+        <button class="cell" data-i="23"></button>
+        <button class="cell" data-i="24"></button>
+        <button class="cell" data-i="25"></button>
+        <button class="cell" data-i="26"></button>
+        <button class="cell" data-i="27"></button>
+        <button class="cell" data-i="28"></button>
+        <button class="cell" data-i="29"></button>
+        <button class="cell" data-i="30"></button>
+        <button class="cell" data-i="31"></button>
+        <button class="cell" data-i="32"></button>
+        <button class="cell" data-i="33"></button>
+        <button class="cell" data-i="34"></button>
+        <button class="cell" data-i="35"></button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-restart" class="btn">Ulang</button>
+        <button id="btn-logout" class="btn ghost">kembali</button>
+      </div>
+    </div>
+
+    <!-- Popup FINISH / GAME OVER -->
+    <div id="overlay" class="overlay">
+      <div class="modal">
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+        <div class="actions">
+          <button id="modal-again" class="btn primary">Main Lagi</button>
+          <button id="modal-logout" class="btn ghost">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="code.js"></script>
+</body>
+</html>
